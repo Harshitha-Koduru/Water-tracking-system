@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Track your daily water intake and stay hydrated with HydroTrack." />
+  <title>HydroTrack — Daily Water Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">💧</span>
+        <span class="brand-name">HydroTrack</span>
+      </div>
+      <div class="header-right">
+        <span id="current-date" class="current-date" aria-live="polite"></span>
+        <button id="settings-toggle" class="icon-btn" aria-label="Open settings" title="Settings">
+          <!-- Gear SVG icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+               aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06
+                     a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09
+                     A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83
+                     l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09
+                     A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83
+                     l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09
+                     a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83
+                     l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09
+                     a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== MAIN ========== -->
+  <main class="app-main">
+
+    <!-- Progress Card -->
+    <section class="card progress-card" aria-label="Daily progress">
+
+      <!-- Glass counter: "5 / 8 glasses" -->
+      <div class="counter-row">
+        <span class="counter-value" id="glass-count" aria-live="polite" aria-label="Glasses logged">0</span>
+        <span class="counter-divider">/</span>
+        <span class="counter-goal" id="counter-goal">8</span>
+        <span class="counter-label">glasses</span>
+      </div>
+
+      <!-- ml sub-text -->
+      <div class="ml-text" id="ml-text">0 ml of 2000 ml</div>
+
+      <!-- Progress bar -->
+      <div class="progress-track"
+           role="progressbar"
+           aria-valuenow="0"
+           aria-valuemin="0"
+           aria-valuemax="100"
+           aria-label="Daily hydration progress"
+           id="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+        <span class="progress-label" id="progress-label">0%</span>
+      </div>
+
+      <!-- Goal-reached banner (hidden until goal hit) -->
+      <div class="goal-banner" id="goal-banner" aria-live="assertive" hidden>
+        <div class="goal-banner-emoji" aria-hidden="true">🎉</div>
+        <div class="goal-banner-text">
+          <strong>Daily Goal Reached!</strong>
+          <p class="motivational-quote" id="motivational-quote"></p>
+        </div>
+      </div>
+
+    </section><!-- /progress-card -->
+
+    <!-- Log Water Card -->
+    <section class="card log-card" aria-label="Log water intake">
+      <h2 class="section-title">Add Water</h2>
+
+      <!-- Drink size selector -->
+      <div class="size-selector" role="group" aria-label="Select drink size">
+        <button class="size-chip" data-ml="150" aria-pressed="false">
+          <span class="size-chip-icon" aria-hidden="true">🥃</span>
+          <span class="size-chip-name">Small</span>
+          <span class="size-chip-ml">150 ml</span>
+        </button>
+        <button class="size-chip size-chip--active" data-ml="250" aria-pressed="true">
+          <span class="size-chip-icon" aria-hidden="true">🥛</span>
+          <span class="size-chip-name">Medium</span>
+          <span class="size-chip-ml">250 ml</span>
+        </button>
+        <button class="size-chip" data-ml="500" aria-pressed="false">
+          <span class="size-chip-icon" aria-hidden="true">🍶</span>
+          <span class="size-chip-name">Large</span>
+          <span class="size-chip-ml">500 ml</span>
+        </button>
+      </div>
+
+      <!-- Primary log button -->
+      <button class="log-btn" id="log-btn" aria-label="Log a glass of water">
+        <span class="log-btn-icon" aria-hidden="true">+</span>
+        <span class="log-btn-text">Log 250 ml</span>
+      </button>
+
+      <!-- Undo / Reset row -->
+      <div class="action-row">
+        <button class="text-btn undo-btn" id="undo-btn" disabled aria-label="Undo last logged entry">
+          ↩ Undo Last
+        </button>
+        <button class="text-btn reset-btn" id="reset-btn" aria-label="Reset today's water count">
+          🔄 Reset Day
+        </button>
+      </div>
+    </section><!-- /log-card -->
+
+    <!-- Reminder Card -->
+    <section class="card reminder-card" aria-label="Hydration reminder settings">
+      <div class="reminder-row">
+        <div class="reminder-info">
+          <span class="reminder-emoji" aria-hidden="true">🔔</span>
+          <div>
+            <div class="reminder-title">Hydration Reminders</div>
+            <div class="reminder-desc">Get notified every 2 hours if you forget to log water</div>
+          </div>
+        </div>
+        <!-- Toggle switch -->
+        <label class="toggle-switch" aria-label="Enable hydration reminders">
+          <input type="checkbox" id="notif-toggle" />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        </label>
+      </div>
+      <!-- Permission / status message -->
+      <div class="notif-status" id="notif-status" role="status" hidden></div>
+    </section><!-- /reminder-card -->
+
+    <!-- Weekly History Card -->
+    <section class="card history-card" aria-label="Weekly water intake history">
+      <h2 class="section-title">Last 7 Days</h2>
+      <div class="history-grid" id="history-grid" role="list" aria-label="Daily history bars">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </section><!-- /history-card -->
+
+  </main><!-- /app-main -->
+
+  <!-- ========== SETTINGS PANEL ========== -->
+  <!-- Semi-transparent backdrop -->
+  <div class="overlay" id="settings-overlay" aria-hidden="true"></div>
+
+  <!-- Slide-in settings drawer -->
+  <aside class="settings-panel" id="settings-panel" aria-label="App settings" aria-hidden="true">
+    <div class="settings-header">
+      <h2 class="settings-title">Settings</h2>
+      <button class="icon-btn" id="close-settings" aria-label="Close settings">✕</button>
+    </div>
+
+    <div class="settings-body">
+      <!-- Daily goal input -->
+      <div class="setting-group">
+        <label class="setting-label" for="goal-input">Daily Goal (glasses)</label>
+        <div class="number-input-group">
+          <button class="number-btn" id="goal-minus" aria-label="Decrease goal by one">−</button>
+          <input type="number" id="goal-input" class="number-input"
+                 min="1" max="30" value="8" aria-label="Daily goal in glasses" />
+          <button class="number-btn" id="goal-plus" aria-label="Increase goal by one">+</button>
+        </div>
+        <p class="setting-hint">1 glass = 250 ml · Recommended: 8 glasses (2 L)</p>
+      </div>
+
+      <button class="save-btn" id="save-settings">Save Settings</button>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
